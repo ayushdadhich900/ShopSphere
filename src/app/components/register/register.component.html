@@ -1,0 +1,144 @@
+<div class="register-page">
+
+    <div class="register-card">
+  
+      <h1>🛍 ShopSphere Pro</h1>
+  
+      <p>Create Your Account</p>
+  
+      <form
+        #registerForm="ngForm"
+        (ngSubmit)="register()">
+  
+        <div class="input-group">
+  
+          <label>Full Name</label>
+  
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="user.fullName"
+            required>
+  
+        </div>
+  
+        <div class="input-group">
+  
+          <label>Email</label>
+  
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="user.email"
+            required>
+  
+        </div>
+  
+        <div class="input-group">
+  
+          <label>Mobile Number</label>
+  
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="user.phone"
+            required>
+  
+        </div>
+  
+        <div class="input-group">
+  
+          <label>Date of Birth</label>
+  
+          <input
+            type="date"
+            name="dob"
+            [(ngModel)]="user.dob">
+  
+        </div>
+  
+        <div class="input-group">
+  
+          <label>Password</label>
+  
+          <div class="password-box">
+  
+            <input
+              [type]="showPassword ? 'text':'password'"
+              name="password"
+              [(ngModel)]="user.password"
+              required>
+  
+            <button
+              type="button"
+              (click)="togglePassword()">
+  
+              {{showPassword ? '🙈':'👁'}}
+  
+            </button>
+  
+          </div>
+  
+        </div>
+  
+        <div class="input-group">
+  
+          <label>Confirm Password</label>
+  
+          <div class="password-box">
+  
+            <input
+              [type]="showConfirmPassword ? 'text':'password'"
+              name="confirmPassword"
+              [(ngModel)]="user.confirmPassword"
+              required>
+  
+            <button
+              type="button"
+              (click)="toggleConfirmPassword()">
+  
+              {{showConfirmPassword ? '🙈':'👁'}}
+  
+            </button>
+  
+          </div>
+  
+        </div>
+  
+        <div class="terms">
+  
+          <input
+            type="checkbox"
+            name="terms"
+            [(ngModel)]="user.terms"
+            required>
+  
+          <span>
+            I agree to the Terms & Conditions
+          </span>
+  
+        </div>
+  
+        <button
+          class="register-btn"
+          [disabled]="registerForm.invalid">
+  
+          Create Account
+  
+        </button>
+  
+      </form>
+  
+      <p class="login-link">
+  
+        Already have an account?
+  
+        <a routerLink="/login">
+          Login
+        </a>
+  
+      </p>
+  
+    </div>
+  
+  </div>

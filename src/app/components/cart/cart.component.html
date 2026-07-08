@@ -1,0 +1,93 @@
+<section class="cart-page">
+
+    <h1>🛒 Shopping Cart</h1>
+    
+    <div class="cart-container">
+    
+    <div class="cart-items">
+    
+    <div
+    class="cart-item"
+    *ngFor="let item of cart">
+    
+    <img
+    [src]="item.image">
+    
+    <div class="info">
+    
+    <h3>{{item.title}}</h3>
+    
+    <p>${{item.price}}</p>
+    
+    <div class="qty">
+    
+    <button
+    (click)="decrease(item)">
+    
+    -
+    
+    </button>
+    
+    <span>
+    
+    {{item.quantity}}
+    
+    </span>
+    
+    <button
+    (click)="increase(item)">
+    
+    +
+    
+    </button>
+    
+    </div>
+    
+    </div>
+    
+    <button
+    class="remove"
+    (click)="remove(item)">
+    
+    ❌
+    
+    </button>
+    
+    </div>
+    
+    </div>
+    
+    <div class="summary">
+    
+    <h2>Order Summary</h2>
+    
+    <p>Subtotal : ${{subtotal | number:'1.2-2'}}</p>
+    
+    <p>Shipping : ${{shipping}}</p>
+    
+    <p>GST (18%) : ${{tax | number:'1.2-2'}}</p>
+    
+    <input
+    placeholder="Coupon Code"
+    [(ngModel)]="coupon">
+    
+    <button
+    (click)="applyCoupon()">
+    
+    Apply Coupon
+    
+    </button>
+    
+    <h2>Total : ${{total | number:'1.2-2'}}</h2>
+    
+    <button class="checkout">
+    
+    💳 Checkout
+    
+    </button>
+    
+    </div>
+    
+    </div>
+    
+    </section>

@@ -1,0 +1,139 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="badge-sale"> 🔥 BIG SALE </span>
+
+    <h1>Shop the Latest Fashion & Electronics</h1>
+
+    <p>Discover amazing deals with up to 50% OFF.</p>
+
+    <div class="hero-buttons">
+      <button class="shop-btn">Shop Now</button>
+
+      <button class="deal-btn">Explore Deals</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="controls">
+
+    <input
+      type="text"
+      placeholder="🔍 Search Products..."
+      [(ngModel)]="searchText"
+      (input)="filterProducts()">
+  
+    <select
+      [(ngModel)]="selectedCategory"
+      (change)="filterProducts()">
+  
+      <option value="">All Categories</option>
+  
+      <option
+        *ngFor="let category of categories"
+        [value]="category">
+  
+        {{category | titlecase}}
+  
+      </option>
+  
+    </select>
+  
+    <select
+      [(ngModel)]="sortOption"
+      (change)="sortProducts()">
+  
+      <option value="">Sort By</option>
+  
+      <option value="low">
+        Price: Low → High
+      </option>
+  
+      <option value="high">
+        Price: High → Low
+      </option>
+  
+      <option value="rating">
+        Highest Rating
+      </option>
+  
+    </select>
+  
+  </section>
+
+
+<!-- Categories -->
+
+<section class="categories">
+  <h2>Shop by Category</h2>
+
+  <div class="category-grid">
+    <div class="category-card" *ngFor="let category of categories">
+      📦
+
+      <span>
+        {{ category | titlecase }}
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- loader -->
+<div class="loader" *ngIf="loading">
+  <div class="spinner"></div>
+
+  <p>Loading Products...</p>
+</div>
+
+<!-- Featured Products -->
+
+<section class="featured">
+
+    <h2>Featured Products</h2>
+  
+    <div class="product-grid">
+  
+      <div
+        class="product-card"
+        *ngFor="let product of filteredProducts">
+  
+        <img
+          [src]="product.image"
+          [alt]="product.title">
+  
+        <h3>{{ product.title }}</h3>
+  
+        <p class="price">
+          ${{ product.price }}
+        </p>
+  
+        <p>
+          ⭐ {{ product.rating.rate }}
+          ({{ product.rating.count }})
+        </p>
+  
+        <div class="actions">
+  
+          <button
+            (click)="addWishlist(product)">
+            ❤️ Wishlist
+          </button>
+  
+          <button
+            (click)="addCart(product)">
+            🛒 Cart
+          </button>
+  
+          <button
+            [routerLink]="['/product', product.id]">
+            View
+          </button>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>

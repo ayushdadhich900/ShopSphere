@@ -1,0 +1,126 @@
+<div class="loader" *ngIf="loading">
+
+    <div class="spinner"></div>
+  
+  </div>
+  
+  <div class="details" *ngIf="!loading">
+  
+    <div class="image">
+  
+      <img
+        [src]="product.image"
+        [alt]="product.title">
+  
+    </div>
+  
+    <div class="content">
+  
+      <span class="category">
+  
+        {{product.category}}
+  
+      </span>
+  
+      <h1>
+  
+        {{product.title}}
+  
+      </h1>
+  
+      <h2 class="price">
+  
+        ${{product.price}}
+  
+      </h2>
+  
+      <p>
+  
+        ⭐ {{product.rating.rate}}
+  
+        ({{product.rating.count}} Reviews)
+  
+      </p>
+  
+      <p class="description">
+  
+        {{product.description}}
+  
+      </p>
+  
+      <div class="quantity">
+  
+        <button (click)="decreaseQty()">-</button>
+  
+        <span>{{quantity}}</span>
+  
+        <button (click)="increaseQty()">+</button>
+  
+      </div>
+  
+      <div class="buttons">
+  
+        <button class="cart"
+          (click)="addCart()">
+  
+          🛒 Add to Cart
+  
+        </button>
+  
+        <button class="wish"
+          (click)="addWishlist()">
+  
+          ❤️ Wishlist
+  
+        </button>
+  
+        <button class="buy"
+          (click)="buyNow()">
+  
+          💳 Buy Now
+  
+        </button>
+  
+      </div>
+  
+    </div>
+  
+  </div>
+  
+  <section class="related" *ngIf="relatedProducts.length">
+  
+    <h2>Related Products</h2>
+  
+    <div class="product-grid">
+  
+      <div
+        class="product-card"
+        *ngFor="let item of relatedProducts">
+  
+        <img
+          [src]="item.image">
+  
+        <h3>
+  
+          {{item.title}}
+  
+        </h3>
+  
+        <p>
+  
+          ${{item.price}}
+  
+        </p>
+  
+        <button
+          [routerLink]="['/product', item.id]">
+  
+          View
+  
+        </button>
+  
+      </div>
+  
+    </div>
+  
+  </section>
